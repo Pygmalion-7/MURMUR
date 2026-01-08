@@ -1,0 +1,22 @@
+{
+  "name": "group-participation-server",
+  "version": "1.0.0",
+  "description": "Group Participation Visualization System Server",
+  "main": "index.js",
+  "type": "module",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2",
+    "fluent-ffmpeg": "^2.1.3",
+    "microsoft-cognitiveservices-speech-sdk": "^1.47.0",
+    "multer": "^2.0.2",
+    "socket.io": "^4.6.1",
+    "ws": "^8.16.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  }
+}

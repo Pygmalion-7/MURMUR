@@ -1,0 +1,731 @@
+/* 导入房间布局样式 - @import 必须在文件开头 */
+@import './room-layout.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh; /* 使用动态视口高度，适配移动设备 */
+}
+
+/* 移动端保持系统默认方向，不再强制横屏，仅做轻量适配 */
+@media screen and (max-width: 1024px) {
+  body {
+    overflow-x: auto;
+  }
+  
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* Home 页面样式 */
+.home-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.home-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.create-section,
+.join-section {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.create-section button,
+.join-section button {
+  padding: 10px 20px;
+  background: #8D69E1;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: all 0.2s ease;
+}
+
+.create-section button:hover,
+.join-section button:hover {
+  background: #8D69E1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(118, 75, 162, 0.3);
+}
+
+.create-section button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.room-id-display {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f0f0f0;
+  border-radius: 5px;
+}
+
+.room-id-display p {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.join-section input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  color: #d32f2f;
+  padding: 10px;
+  background: #ffebee;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.loading-message {
+  color: #666;
+  padding: 10px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* 管理员入口按钮（Home 页面） */
+.admin-section {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.admin-entry-btn-home {
+  padding: 12px 24px;
+  background: #8D69E1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-entry-btn-home:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  background: #8D69E1;
+}
+
+.admin-entry-btn-home:active {
+  transform: translateY(0);
+}
+
+/* Room 页面样式 */
+.room-container {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.room-header h2 {
+  color: #333;
+}
+
+.user-label {
+  font-weight: bold;
+  color: #764ba2;
+}
+
+.leave-btn {
+  padding: 8px 16px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.leave-btn:hover {
+  background: #b71c1c;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 20px;
+}
+
+/* 主内容区域布局 */
+.room-main-content {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  margin-bottom: 20px;
+  min-height: 600px;
+}
+
+/* 左侧：视频边栏 */
+.videos-sidebar {
+  width: 320px;
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* 视频列表 */
+.videos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.video-item-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* 视频框样式 */
+.video-box-container {
+  width: 100%;
+  position: relative;
+}
+
+.video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white; /* 改为白色 */
+  color: #333; /* 文字颜色改为深色以便在白色背景上可见 */
+}
+
+.video-placeholder-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.video-placeholder-label {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.video-box-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  padding: 10px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.video-label-text {
+  font-size: 14px;
+}
+
+/* 气泡叠加层 - 在视频框右下角 */
+.bubble-overlay {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.bubble {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* 半圆形气泡样式已在组件中通过内联样式定义 */
+
+.bubble.current-user {
+  box-shadow: 0 0 15px rgba(118, 75, 162, 0.6) !important;
+}
+
+.bubble-label {
+  font-size: 1.2em;
+}
+
+.bubble-score {
+  font-size: 0.8em;
+  margin-top: 2px;
+}
+
+/* Pin Note 样式 */
+.pin-notes-container,
+.pin-notes-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 5;
+  max-width: 200px;
+}
+
+.pin-note {
+  padding: 6px 10px;
+  background: #F5F5F5;
+  border: 1px solid #8d69e1;
+  border-radius: 5px;
+  font-size: 12px;
+  word-wrap: break-word;
+}
+
+/* Reaction 样式 - 在视频框右上角 */
+.reaction-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  animation: pop 0.3s ease;
+  z-index: 15;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Group Prompt 样式 */
+.group-prompt {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 20px; /* 上下15px，左右20px */
+  background: #ff9800;
+  color: white;
+  border-radius: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  animation: fadeInOut 5s ease;
+  font-size: 16px;
+  font-weight: bold;
+  /* 容器长宽都适应文字，文字在容器内水平居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  white-space: nowrap;
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  10%, 90% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Participation Prompt 样式 */
+.participation-prompt-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.participation-prompt-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px; /* 保留外层padding用于按钮等元素 */
+  max-width: 400px;
+  width: fit-content;
+  min-width: 300px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: slideUp 0.3s ease;
+  /* 文字垂直居中，容器宽度适应文字 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.participation-prompt-message {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24px;
+  /* 容器长宽都适应文字，文字在容器内水平居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 15px 20px; /* 上下15px，左右20px */
+  width: fit-content;
+  height: fit-content;
+  line-height: 1;
+}
+
+.participation-prompt-button {
+  width: 100%;
+  padding: 12px 24px;
+  background: #8D69E1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(118, 75, 162, 0.2);
+}
+
+.participation-prompt-button:hover {
+  background: #8D69E1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(118, 75, 162, 0.3);
+}
+
+.participation-prompt-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.participation-prompt-close:hover {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.participation-prompt-starters {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 500px;
+  width: fit-content;
+  min-width: 400px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease;
+  /* 文字垂直居中，容器宽度适应文字 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.participation-prompt-starters-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.participation-prompt-starters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.participation-prompt-starter-bubble {
+  padding: 16px 20px;
+  background: #f5f5f5;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.participation-prompt-starter-bubble:hover {
+  background: #f3e8ff;
+  border-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(118, 75, 162, 0.2);
+}
+
+.participation-prompt-back {
+  width: 100%;
+  padding: 10px 20px;
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.participation-prompt-back:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+/* 控制面板 */
+.controls-panel {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.input-section input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.input-section button {
+  padding: 10px 20px;
+  background: #8D69E1;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(118, 75, 162, 0.2);
+}
+
+.input-section button:hover {
+  background: #8D69E1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(118, 75, 162, 0.3);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.action-buttons button {
+  padding: 8px 16px;
+  background: #666;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.action-buttons button:hover {
+  background: #555;
+}
+
+.pin-note-section {
+  margin-bottom: 15px;
+}
+
+.pin-note-section input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.starter-prompt {
+  margin-top: 15px;
+}
+
+.starter-prompt button {
+  padding: 15px 20px;
+  background: #8d69e1;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: normal;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+}
+
+.starter-prompt-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.starter-prompt button:hover {
+  background: #8d69e1;
+  box-shadow: 0 6px 16px rgba(118, 75, 162, 0.4);
+  transform: translateY(-2px);
+}
+
+.starter-options {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.starter-btn {
+  padding: 10px;
+  background: #e1bee7;
+  border: 1px solid #9c27b0;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.starter-btn:hover {
+  background: #ce93d8;
+}
+
