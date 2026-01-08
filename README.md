@@ -1,175 +1,196 @@
-# Collab Demo - 在线协作演示项目
+# MURMUR: Supporting Awareness of Participation in Small-Group Online Discussions
 
-## 📋 项目简介
+## Project Introduction
 
-这是一个基于 WebRTC 的在线协作系统，支持实时音视频通信、聊天、笔记、转录等功能。项目采用前后端分离架构，使用 React + Vite 构建前端，Node.js + Express + Socket.io 构建后端。
+This is an online collaboration system that currently **supports cross-network real-time transcription, text chat, note synchronization, and other features**.  
+The current version **does not provide cross-network real-time voice and video calls by default**; if you need to enable this feature, you need to properly configure WebRTC (including a stable and available TURN server).
 
-## 🏗️ 项目结构
+## Project Structure
 
 ```
 Collab_demo/
-├── client/          # 前端应用（React + Vite）
-│   ├── src/         # 源代码
-│   ├── dist/        # 构建输出（已忽略）
+├── client/          # Frontend application (React + Vite)
+│   ├── src/         # Source code
+│   ├── dist/        # Build output (ignored)
 │   └── package.json
-├── server/          # 后端服务（Node.js + Express + Socket.io）
-│   ├── index.js     # 服务器入口
+├── server/          # Backend service (Node.js + Express + Socket.io)
+│   ├── index.js     # Server entry point
 │   └── package.json
-├── demo/            # 演示版本
-├── UI elements/     # UI 资源文件（SVG 图标等）
-└── README.md        # 项目说明文档
+├── demo/            # Demo version
+├── UI elements/     # UI resource files (SVG icons, etc.)
+└── README.md        # Project documentation
 ```
 
-## 🛠️ 技术栈
+## Tech Stack
 
-### 前端
-- **React 18** - UI 框架
-- **Vite** - 构建工具
-- **Socket.io Client** - WebSocket 通信
-- **WebRTC** - 实时音视频通信
-- **D3.js / WordCloud** - 数据可视化（词云）
-- **Simple Peer** - WebRTC 封装
+### Frontend
+- **React 18** - UI framework
+- **Vite** - Build tool
+- **Socket.io Client** - WebSocket communication
+- **WebRTC (Optional)** - For cross-network audio/video communication (currently not enabled for cross-network calls by default)
+- **Google Web Speech API** - Speech recognition (browser native API, for real-time transcription)
+- **D3.js / WordCloud** - Data visualization (word cloud)
+- **Simple Peer** - WebRTC wrapper
 
-### 后端
-- **Node.js** - 运行环境
-- **Express** - Web 框架
-- **Socket.io** - WebSocket 服务器
-- **Microsoft Cognitive Services Speech SDK** - 语音识别
-- **FFmpeg** - 音视频处理
-- **Multer** - 文件上传处理
+### Backend
+- **Node.js** - Runtime environment
+- **Express** - Web framework
+- **Socket.io** - WebSocket server
+- **FFmpeg** - Audio/video processing
 
-## 📦 安装与运行
+## Installation and Running
 
-### 前置要求
-- Node.js (推荐 v18 或更高版本)
-- npm 或 yarn
-- FFmpeg (用于音视频处理，后端需要)
+### Prerequisites
+- Node.js (recommended v18 or higher)
+- npm or yarn
+- FFmpeg (required for backend audio/video processing)
 
-### 1. 克隆项目
+### 1. Clone the Project
 
 ```bash
-git clone https://github.com/你的用户名/Collab_demo.git
+git clone https://github.com/your-username/Collab_demo.git
 cd Collab_demo
 ```
 
-### 2. 安装依赖
+### 2. Install Dependencies
 
-#### 安装服务端依赖
+#### Install Server Dependencies
 ```bash
 cd server
 npm install
 ```
 
-#### 安装客户端依赖
+#### Install Client Dependencies
 ```bash
 cd client
 npm install
 ```
 
-### 3. 配置环境变量
+### 3. Configure Environment Variables
 
-#### 服务端环境变量 (`server/.env`)
+#### Server Environment Variables (`server/.env`)
 
-创建 `server/.env` 文件，配置以下变量：
+Server environment variables are optional. If not configured, default values will be used. To customize, create a `server/.env` file:
 
 ```env
-# OpenAI API Key (可选，用于某些 AI 功能)
-OPENAI_API_KEY_LOCAL=sk-proj-你的API密钥
+# Server port (optional, default 4100)
+PORT=4100
 
-# 服务器端口（可选，默认 3000）
-PORT=3000
-
-# Socket.io CORS 配置（可选）
+# Socket.io CORS configuration (optional)
 CORS_ORIGIN=http://localhost:5173
 ```
 
-#### 客户端环境变量 (`client/.env`)
+#### Client Environment Variables (`client/.env`)
 
-创建 `client/.env` 文件，配置以下变量：
+Create a `client/.env` file with the following variables:
 
 ```env
-# TURN 服务器配置（用于 WebRTC NAT 穿透）
+# TURN server configuration (for WebRTC NAT traversal)
 VITE_TURN_SERVER_URL=turn:your-turn-server.com:80
 VITE_TURN_USERNAME=your-username
 VITE_TURN_PASSWORD=your-password
 
-# Socket.io 服务器地址（可选，默认 http://localhost:3000）
-VITE_SOCKET_URL=http://localhost:3000
+# Socket.io server address (optional, default http://localhost:4100)
+VITE_SOCKET_URL=http://localhost:4100
 ```
 
-### 4. 运行项目
+### 4. Run the Project
 
-#### 启动服务端
+Using Batch Files (Windows)
+
+The project provides three batch files that can be run by double-clicking:
+
+1. **Start Server** - Double-click `start_server.bat`
+   - Automatically checks and installs dependencies (if needed)
+   - Automatically builds the frontend
+   - Starts the server at `http://localhost:4100`
+   - The server also hosts frontend static files and can be accessed directly
+
+2. **Start ngrok Tunnel** (for remote access)
+   - After starting the server, double-click `start_ngrok.bat`
+   - Creates a public tunnel that exposes local port 4100 to the internet
+   - ngrok will display an HTTPS link (e.g., `https://xxxx-xx-xx-xx-xx.ngrok-free.app`)
+   - Other remote users can access your server through this link
+
+3. **Start Demo Mode**
+   - Double-click `start_demo.bat`
+   - Starts an independent frontend development server at `http://localhost:5173`
+   - This mode is for administrators to view interface effects, send messages, and view all features
+
+**Usage Workflow:**
+- Local run: Double-click `start_server.bat`, then access `http://localhost:4100`
+- Remote access: First run `start_server.bat`, then run `start_ngrok.bat`, and share the ngrok-provided link with other users
+- Demo: Run `start_demo.bat` to view the complete interface effects
+
+
+## Features
+
+- Cross-network real-time text chat
+- Cross-network real-time transcription (speech-to-text) broadcast
+- Cross-network note synchronization
+- Word cloud visualization
+- Emoji reactions
+- Screen sharing (in supported browsers and network environments)
+- Participation visualization bubbles
+- Adaptive prompts based on team participation
+- Cross-network real-time voice and video calls: **Not guaranteed to work by default in the current version**. For stable use, additional configuration of WebRTC and a reliable TURN server is required.
+
+## Development
+
+### Build Production Version
 
 ```bash
-cd server
-npm start
-# 或使用开发模式（自动重启）
-npm run dev
-```
-
-服务端默认运行在 `http://localhost:3000`
-
-#### 启动客户端
-
-```bash
-cd client
-npm run dev
-```
-
-客户端默认运行在 `http://localhost:5173`
-
-## 🚀 功能特性
-
-- ✅ 实时音视频通信（WebRTC）
-- ✅ 文字聊天
-- ✅ 实时转录（语音转文字）
-- ✅ 笔记功能
-- ✅ 词云可视化
-- ✅ 表情反应
-- ✅ 屏幕共享
-- ✅ 参与度提示
-
-## 📝 开发说明
-
-### 构建生产版本
-
-```bash
-# 构建客户端
+# Build client
 cd client
 npm run build
 
-# 构建输出在 client/dist/ 目录
+# Build output is in client/dist/ directory
 ```
 
-### 预览生产构建
+### Preview Production Build
 
 ```bash
 cd client
 npm run preview
 ```
 
-## 🔧 配置说明
+## Configuration
 
-### TURN 服务器
+### TURN Server (only needed when enabling real-time voice/video calls)
 
-WebRTC 需要 TURN 服务器来处理 NAT 穿透。你可以：
-1. 使用公共 TURN 服务（如 Metered.ca）
-2. 自建 TURN 服务器（使用 coturn）
+If you want to stably use the **real-time voice and video call** feature across different network environments, you must:
 
-### 语音识别
+1. Properly configure `iceServers` in the WebRTC connection (including STUN + TURN)
+2. Prepare a stable and available TURN server, for example:
+   - Use public TURN services (such as Metered.ca and other third-party services)
+   - Self-host a TURN server (using coturn)
+3. Configure the following in `client/.env`:
+   - `VITE_TURN_SERVER_URL`
+   - `VITE_TURN_USERNAME`
+   - `VITE_TURN_PASSWORD`
 
-项目使用 Microsoft Cognitive Services Speech SDK，需要配置相应的 API 密钥。
+If you only use features like **cross-network transcription, chat, and note synchronization**, you can run the project without TURN, but real-time voice and video calls may be unstable or unavailable across different networks.
 
-## 📄 许可证
+### Speech Recognition (Real-time Transcription)
 
-[添加你的许可证信息]
+The project uses **Google Web Speech API** (browser native API) to implement real-time speech transcription.
 
-## 🤝 贡献
+**Features:**
+- No API key configuration required
+- No backend service support required
+- Runs entirely in the browser
+- Requires network connection (recognition is performed in the cloud)
+- Browser compatibility: Chrome, Edge, Safari (iOS 14.5+)
 
-欢迎提交 Issue 和 Pull Request！
+**Usage:**
+- Transcription automatically starts when the user enables the microphone
+- Recognition results are broadcast in real-time to all users in the room
+- Supports multiple languages including Chinese (zh-CN)
+- Recognition results are displayed in the transcription panel
 
-## 📮 联系方式
 
-[添加你的联系方式]
+## Contact
+
+zengzhihan1@gmail.com
+
 
